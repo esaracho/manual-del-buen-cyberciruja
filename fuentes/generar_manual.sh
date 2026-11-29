@@ -1,5 +1,5 @@
 #!/bin/bash
-# Generador del Manual del buen Cyberciruja
+# Generador del Manual del buen Cybercirujeo
 # Requiere: pandoc, xelatex, lmodern, fuentes DejaVu
 # Uso: bash fuentes/generar_manual.sh (desde la raíz del repo)
 
@@ -8,8 +8,55 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUTPUT_DIR="$ROOT_DIR/output"
+COVER_DIR="$SCRIPT_DIR/portada"
 
 mkdir -p "$OUTPUT_DIR"
+
+#La tapa por defecto es la inclusiva
+TAPA="$COVER_DIR/tapa-manual-buen-cybercirujeo.png"
+
+# Muestra la ayuda del script
+Help()
+{
+   echo "Generador del Manual del buen Cybercirujeo"
+   echo
+   echo "Modo de empleo: generar_manual.sh [-h|t]"
+   echo "opciones:"
+   echo
+   echo "-h        Esta ayuda"
+   echo "-t TIPO   Donde TIPO es el tipo de tapa. Los tipos válidos
+          son inclusivo y noinclusivo.
+          En inclusivo el título de la tapa será \"Manual del buen cybercirujeo\"
+          y es la opción por defecto.
+          En noinclusivo el título de la tapa será \"Manual del buen cyberciruja\""
+   echo
+}
+
+# Opciones del script
+while getopts ":ht:" option; do
+   case $option in
+      h) #Muestra la ayuda
+         Help
+         exit;;
+      t) #Selección de la tapa
+        case $OPTARG in
+          inclusivo)
+            TAPA="$COVER_DIR/tapa-manual-buen-cybercirujeo.png";;
+          noinclusivo)
+            TAPA="$COVER_DIR/tapa-manual-buen-cyberciruja.png";;
+          *)
+            echo "Error: argumento no válido"
+            Help
+            exit;;
+        esac
+        ;;
+      \?) #Opción inválida
+         echo "Error: Opción no válida"
+         Help
+         exit;;
+   esac
+done
+
 
 EDICION="$(tr -d '[:space:]' < "$SCRIPT_DIR/EDICION")"
 FECHA="$(date +"%Y-%m-%d %H:%M")"
@@ -50,6 +97,7 @@ pandoc "${CAPITULOS[@]}" \
   -o "$OUTPUT_DIR/manual_cyberciruja.epub" \
   --toc \
   --toc-depth=2 \
+  --epub-cover-image="$TAPA" \
   -M "date=${SELLO}"
 
 # Pandoc deja dc:date vacío cuando el sello no es una fecha ISO.
