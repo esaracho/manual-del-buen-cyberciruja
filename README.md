@@ -1,4 +1,4 @@
-# Manual del buen Cyberciruja
+# Manual del buen Cybercirujeo
 
 Guía práctica del movimiento [Cybercirujas](https://cybercirujas.rebelion.digital/): recuperar tecnología descartada, compartir el saber técnico y armar comunidad.
 

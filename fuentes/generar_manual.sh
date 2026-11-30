@@ -94,7 +94,7 @@ CAPITULOS=("$BUILD"/*.md)
 
 echo "=== Generando EPUB ==="
 pandoc "${CAPITULOS[@]}" \
-  -o "$OUTPUT_DIR/manual_cyberciruja.epub" \
+  -o "$OUTPUT_DIR/manual_cybercirujeo.epub" \
   --toc \
   --toc-depth=2 \
   --epub-cover-image="$TAPA" \
@@ -103,7 +103,7 @@ pandoc "${CAPITULOS[@]}" \
 # Pandoc deja dc:date vacío cuando el sello no es una fecha ISO.
 # La portada del EPUB ya lo muestra; esto lo copia a los metadatos.
 EPUB_SRC="$BUILD/epub"
-unzip -q -d "$EPUB_SRC" "$OUTPUT_DIR/manual_cyberciruja.epub"
+unzip -q -d "$EPUB_SRC" "$OUTPUT_DIR/manual_cybercirujeo.epub"
 python3 - "$EPUB_SRC/EPUB/content.opf" "$SELLO" << 'PY'
 import html, pathlib, sys
 path, sello = pathlib.Path(sys.argv[1]), html.escape(sys.argv[2], quote=False)
@@ -114,16 +114,16 @@ if vacio not in text:
     raise SystemExit("no encontré dc:date vacío en el EPUB")
 path.write_text(text.replace(vacio, lleno, 1), encoding="utf-8")
 PY
-rm -f "$OUTPUT_DIR/manual_cyberciruja.epub"
+rm -f "$OUTPUT_DIR/manual_cybercirujeo.epub"
 (
   cd "$EPUB_SRC"
-  zip -X -0 "$OUTPUT_DIR/manual_cyberciruja.epub" mimetype
-  zip -X -r -9 "$OUTPUT_DIR/manual_cyberciruja.epub" EPUB META-INF
+  zip -X -0 "$OUTPUT_DIR/manual_cybercirujeo.epub" mimetype
+  zip -X -r -9 "$OUTPUT_DIR/manual_cybercirujeo.epub" EPUB META-INF
 ) > /dev/null
 
 echo "=== Generando PDF ==="
 pandoc "${CAPITULOS[@]}" \
-  -o "$OUTPUT_DIR/manual_cyberciruja.pdf" \
+  -o "$OUTPUT_DIR/manual_cybercirujeo.pdf" \
   --pdf-engine=xelatex \
   --toc \
   --toc-depth=2 \
@@ -137,4 +137,4 @@ pandoc "${CAPITULOS[@]}" \
 
 echo "=== Listo ==="
 echo "$SELLO"
-ls -lh "$OUTPUT_DIR/manual_cyberciruja.pdf" "$OUTPUT_DIR/manual_cyberciruja.epub"
+ls -lh "$OUTPUT_DIR/manual_cybercirujeo.pdf" "$OUTPUT_DIR/manual_cybercirujeo.epub"
