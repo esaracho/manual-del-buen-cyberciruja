@@ -47,3 +47,11 @@ El libro crece cuando alguien lo usa y lo corrige. No hace falta reescribirlo en
 La licencia es CC0: podés copiar, modificar y distribuir este texto. Si mejorás algo, compartilo, para que la edición siguiente lo incorpore.
 
 Quién escribió cada pieza está en Créditos, al final.
+
+## El nombre y la tapa {.unnumbered}
+
+El nombre homenajea a los manuales de clase de los juegos de rol, como el *Manual del buen guerrero* o el *Manual del buen ladrón*. Esos libros daban orientaciones para crear y jugar un personaje de una clase determinada.
+
+En este caso, la clase es **cyberciruja**. El libro no busca definir una única forma correcta de serlo: junta herramientas, experiencias y criterios para aprender y practicar el **cybercirujeo en comunidad**.
+
+La tapa también toma esa idea de los manuales técnicos y de la tradición del software libre de usar animales como emblemas. El hornero construye su casa con barro y materiales que encuentra alrededor. Lo hace en pareja. Por eso aparece acá: recuperar lo que está disponible, transformarlo y construir en comunidad.
