@@ -62,6 +62,7 @@ sudo dnf install pandoc-cli texlive-xetex \
 ```
 fuentes/
   capitulos/            ← un markdown por capítulo (editá acá)
+  portada/              ← tapa del EPUB
   EDICION               ← número de edición, por ejemplo 2026.11
   generar_manual.sh     ← genera PDF y EPUB
 
