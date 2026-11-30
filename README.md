@@ -50,8 +50,11 @@ sudo apt install pandoc texlive-xetex texlive-latex-recommended \
 ### Dependencias (Fedora 45)
 
 ```bash
-sudo dnf install pandoc-cli texlive texlive-tocloft\
- texlive-babel-spanish dejavu-sans-fonts
+sudo dnf install pandoc-cli texlive-xetex \
+  texlive-fancyhdr texlive-geometry texlive-hyperref texlive-titlesec \
+  texlive-tocloft texlive-xcolor texlive-babel-spanish texlive-fontspec \
+  texlive-lm \
+  dejavu-sans-fonts dejavu-serif-fonts dejavu-sans-mono-fonts
 ```
 
 ## Estructura del repo
