@@ -1,4 +1,4 @@
-# Manual del buen Cyberciruja
+# Manual del buen Cybercirujeo
 
 Guía práctica del movimiento [Cybercirujas](https://cybercirujas.rebelion.digital/): recuperar tecnología descartada, compartir el saber técnico y armar comunidad.
 
@@ -47,11 +47,22 @@ sudo apt install pandoc texlive-xetex texlive-latex-recommended \
   fonts-dejavu
 ```
 
+### Dependencias (Fedora 45)
+
+```bash
+sudo dnf install pandoc-cli texlive-xetex \
+  texlive-fancyhdr texlive-geometry texlive-hyperref texlive-titlesec \
+  texlive-tocloft texlive-xcolor texlive-babel-spanish texlive-fontspec \
+  texlive-lm \
+  dejavu-sans-fonts dejavu-serif-fonts dejavu-sans-mono-fonts
+```
+
 ## Estructura del repo
 
 ```
 fuentes/
   capitulos/            ← un markdown por capítulo (editá acá)
+  portada/              ← tapa del EPUB
   EDICION               ← número de edición, por ejemplo 2026.11
   generar_manual.sh     ← genera PDF y EPUB
 

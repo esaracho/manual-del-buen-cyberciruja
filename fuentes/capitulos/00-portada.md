@@ -1,5 +1,5 @@
 ---
-title: "Manual del buen Cyberciruja"
+title: "Manual del buen Cybercirujeo"
 subtitle: "Guía práctica para recuperar tecnología y construir comunidad"
 author: "Comunidad Cybercirujas"
 date: "2026"
@@ -27,7 +27,7 @@ header-includes:
   - \usepackage{fancyhdr}
   - \pagestyle{fancy}
   - \fancyhf{}
-  - \fancyhead[LE,RO]{\small Manual del buen Cyberciruja}
+  - \fancyhead[LE,RO]{\small Manual del buen Cybercirujeo}
   - \fancyfoot[C]{\thepage}
   - \usepackage{hyperref}
 ---

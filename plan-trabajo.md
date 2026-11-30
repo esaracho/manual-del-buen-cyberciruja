@@ -1,4 +1,4 @@
-# Plan de trabajo — Manual del buen Cyberciruja v2
+# Plan de trabajo — Manual del buen Cybercirujeo v2
 
 **Estado:** fuente en `fuentes/capitulos/`. Edición 2026.11.
 **Última actualización:** noviembre 2026
@@ -63,7 +63,7 @@ Créditos y agradecimientos (sin número)
 bash fuentes/generar_manual.sh
 ```
 
-Genera `output/manual_cyberciruja.pdf` y `output/manual_cyberciruja.epub`.
+Genera `output/manual_cybercirujeo.pdf` y `output/manual_cybercirujeo.epub`.
 
 ---
 

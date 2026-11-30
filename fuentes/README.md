@@ -1,4 +1,4 @@
-# Manual del buen Cyberciruja — fuentes
+# Manual del buen Cybercirujeo — fuentes
 
 ## Archivos
 
