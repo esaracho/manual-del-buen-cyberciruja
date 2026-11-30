@@ -51,7 +51,7 @@ sudo apt install pandoc texlive-xetex texlive-latex-recommended \
 
 ```bash
 sudo dnf install pandoc-cli texlive-xetex \
-  texlive-fancyhdr texlive-geometry texlive-hyperref texlive-titlesec \
+  texlive-eso-pic texlive-fancyhdr texlive-geometry texlive-hyperref texlive-titlesec \
   texlive-tocloft texlive-xcolor texlive-babel-spanish texlive-fontspec \
   texlive-lm \
   dejavu-sans-fonts dejavu-serif-fonts dejavu-sans-mono-fonts
@@ -62,7 +62,7 @@ sudo dnf install pandoc-cli texlive-xetex \
 ```
 fuentes/
   capitulos/            ← un markdown por capítulo (editá acá)
-  portada/              ← tapa del EPUB
+  portada/              ← tapa del PDF y del EPUB
   EDICION               ← número de edición, por ejemplo 2026.11
   generar_manual.sh     ← genera PDF y EPUB
 

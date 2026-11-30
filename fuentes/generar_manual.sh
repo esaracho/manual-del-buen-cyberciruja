@@ -33,10 +33,17 @@ SELLO="Edición ${EDICION} · Compilado el ${FECHA} · ${HASH}${SUFIJO}"
 BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
 cp -a "$SCRIPT_DIR/capitulos/." "$BUILD/"
-python3 - "$BUILD/00-portada.md" "$SELLO" << 'PY'
+python3 - "$BUILD/00-portada.md" "$SELLO" "$TAPA" << 'PY'
 import pathlib, sys
-path, sello = sys.argv[1], sys.argv[2]
+path, sello, tapa = sys.argv[1], sys.argv[2], sys.argv[3]
+tapa_tex = tapa.replace("\\", "/")
 comandos = [
+    r"\usepackage{graphicx}",
+    r"\usepackage{eso-pic}",
+    r"\AddToHook{begindocument/end}{\AddToShipoutPictureBG*{\AtPageLowerLeft{"
+    r"\includegraphics[width=\paperwidth,height=\paperheight]{"
+    + '"' + tapa_tex + '"'
+    + r"}}}\thispagestyle{empty}\null\clearpage\setcounter{page}{1}}",
     r"\fancyfoot[C]{\small " + sello + r" \quad \thepage}",
     r"\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small "
     + sello
